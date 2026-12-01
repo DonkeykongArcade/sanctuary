@@ -16,10 +16,15 @@ epgUrls = [
         'https://epgshare01.online/epgshare01/epg_ripper_UK1.xml.gz',
         'https://epgshare01.online/epgshare01/epg_ripper_DE1.xml.gz',
         'https://epgshare01.online/epgshare01/epg_ripper_PLEX1.xml.gz',
-        'https://i.mjh.nz/PlutoTV/us.xml.gz',
-        'https://i.mjh.nz/PlutoTV/ca.xml.gz',
-        'https://i.mjh.nz/PlutoTV/de.xml.gz'
+        'https://raw.githubusercontent.com/matthuisman/i.mjh.nz/refs/heads/master/PlutoTV/us.xml.gz',
+        'https://raw.githubusercontent.com/matthuisman/i.mjh.nz/refs/heads/master/PlutoTV/ca.xml.gz',
+        'https://raw.githubusercontent.com/matthuisman/i.mjh.nz/refs/heads/master/PlutoTV/de.xml.gz'
 ]
+
+#alternative for plutoTV
+#https://i.mjh.nz/PlutoTV/us.xml.gz
+#https://i.mjh.nz/PlutoTV/ca.xml.gz
+#https://i.mjh.nz/PlutoTV/de.xml.gz
 
 usaGroup_file = os.path.join(os.path.dirname(__file__), 'Channels/USAChannels.txt')
 with open(usaGroup_file, 'r', encoding='utf-8') as usaGroupfile:
