@@ -1,0 +1,57 @@
+name: run getEpgsall.py
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 09 * * *" # Runs daily at 09:00 UTC
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    # Prevents permission issues when pushing and clearing runs
+    permissions:
+      contents: write
+      actions: write
+
+    steps:
+      - name: checkout repo content
+        uses: actions/checkout@v6 # Updated to support Node 24 natively
+        with:
+          fetch-depth: 1 # Prevents downloading gigabytes of old history
+
+      - name: setup python
+        uses: actions/setup-python@v6 # Updated to support Node 24 natively
+        with:
+          python-version: '3.10'
+          
+      - name: install python packages
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
+          
+      - name: execute py script
+        run: python -c "import os; os.chdir('.generateEPG'); import getEpgsall" 
+          
+      - name: commit and force-push fresh history
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          
+          # Create a brand new history-less branch with current files
+          git checkout --orphan latest_branch
+          git add -A
+          git commit -m "update epg"
+          
+          # Overwrite main branch locally and force-push to GitHub
+          git branch -D main
+          git branch -m main
+          git push -f origin main
+
+      - name: Delete workflow runs
+        uses: Mattraks/delete-workflow-runs@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          retain_days: 0
+          keep_minimum_runs: 0
