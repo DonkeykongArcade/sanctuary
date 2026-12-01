@@ -9,19 +9,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     
-    # Prevents permission issues when pushing and clearing runs
     permissions:
       contents: write
       actions: write
 
     steps:
       - name: checkout repo content
-        uses: actions/checkout@v6 # Updated to support Node 24 natively
+        uses: actions/checkout@v6
         with:
-          fetch-depth: 1 # Prevents downloading gigabytes of old history
+          # Set this to the number of days/commits you want to keep (e.g., 7)
+          fetch-depth: 7 
 
       - name: setup python
-        uses: actions/setup-python@v6 # Updated to support Node 24 natively
+        uses: actions/setup-python@v6
         with:
           python-version: '3.10'
           
@@ -33,19 +33,20 @@ jobs:
       - name: execute py script
         run: python -c "import os; os.chdir('.generateEPG'); import getEpgsall" 
           
-      - name: commit and force-push fresh history
+      - name: commit and push rolling window
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           
-          # Create a brand new history-less branch with current files
-          git checkout --orphan latest_branch
+          # 1. Add and commit today's changes normally on top of the shallow history
           git add -A
-          git commit -m "update epg"
+          git diff-index --quiet HEAD || git commit -m "update epg ($(date -u +'%Y-%m-%d'))"
           
-          # Overwrite main branch locally and force-push to GitHub
-          git branch -D main
-          git branch -m main
+          # 2. Rewrite the oldest downloaded commit as a permanent root commit
+          # (Removes the 'grafted' tag so Git allows force-pushing a shallow clone)
+          git filter-branch -- --all
+          
+          # 3. Force-push the trimmed history to GitHub
           git push -f origin main
 
       - name: Delete workflow runs
