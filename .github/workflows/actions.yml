@@ -1,0 +1,58 @@
+name: run getEpgsall.py
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 09 * * *" # Runs daily at 09:00 UTC
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    permissions:
+      contents: write
+      actions: write
+
+    steps:
+      - name: checkout repo content
+        uses: actions/checkout@v6
+        with:
+          # Set this to the number of days/commits you want to keep (e.g., 7)
+          fetch-depth: 7 
+
+      - name: setup python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.10'
+          
+      - name: install python packages
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
+          
+      - name: execute py script
+        run: python -c "import os; os.chdir('.generateEPG'); import getEpgsall" 
+          
+      - name: commit and push rolling window
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          
+          # 1. Add and commit today's changes normally on top of the shallow history
+          git add -A
+          git diff-index --quiet HEAD || git commit -m "update epg ($(date -u +'%Y-%m-%d'))"
+          
+          # 2. Rewrite the oldest downloaded commit as a permanent root commit
+          # (Removes the 'grafted' tag so Git allows force-pushing a shallow clone)
+          git filter-branch -- --all
+          
+          # 3. Force-push the trimmed history to GitHub
+          git push -f origin main
+
+      - name: Delete workflow runs
+        uses: Mattraks/delete-workflow-runs@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          retain_days: 0
+          keep_minimum_runs: 0
