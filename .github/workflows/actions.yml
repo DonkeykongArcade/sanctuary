@@ -3,7 +3,8 @@ name: run getEpgsall.py
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 09 * * *" # Runs daily at 09:00 UTC
+    - cron: "23 09 * * *" # Runs daily at 09:23 UTC
+      timezone: "Europe/Berlin"
 
 jobs:
   build:
