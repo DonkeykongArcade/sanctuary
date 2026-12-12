@@ -1,0 +1,2 @@
+Crunchyroll plex.tv.Crunchyroll.plex
+RetroCrush plex.tv.RetroCrush.plex
