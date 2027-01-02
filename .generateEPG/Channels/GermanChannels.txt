@@ -38,6 +38,7 @@ ProSieben ProSieben.de
 ProSieben Fun ProSieben.Fun.de
 ProSieben MAXX ProSieben.MAXX.de
 Puls 4 PULS.4.de
+PULS Acht PULS.acht.de
 Romance Romance.TV.de
 RTL RTL.de
 RTL 2 RTLZWEI.de
