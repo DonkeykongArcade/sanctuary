@@ -70,6 +70,7 @@ SyFy SyFy.de
 Tele 5 Tele.5.de
 TLC TLC.de
 Universal Channel Universal.Channel.HD.de
+UHD1 UHD1.de
 VOX VOX.de
 VOXup VOXup.de
 Warner TV Comedy Warner.TV.Comedy.de
