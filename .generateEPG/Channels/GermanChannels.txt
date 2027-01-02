@@ -3,6 +3,8 @@
 3sat DE 3sat.de
 Animal Planet Animal.Planet.de
 Anixe ANIXE.de
+AXN Black AXN.Black.de
+AXN White AXN.White.de
 Arte ARTE.de
 ATV ATV.de
 ATV 2 ATV.II.de
